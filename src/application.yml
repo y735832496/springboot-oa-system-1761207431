@@ -1,0 +1,116 @@
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+@Service
+@Slf4j
+public class DocumentManagementService {
+    public void uploadDocument(String document) {
+        log.info("Uploading document: {}", document);
+        // Implementation for uploading document
+    }
+
+    public void deleteDocument(String documentId) {
+        log.info("Deleting document with ID: {}", documentId);
+        // Implementation for deleting document
+    }
+}
+
+// CalendarService.java
+package com.example.oasystem.calendar;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+import java.util.Date;
+
+@Service
+@Slf4j
+public class CalendarService {
+    public void addEvent(String event, Date date) {
+        log.info("Adding event: {} on date: {}", event, date);
+        // Implementation for adding event
+    }
+
+    public void deleteEvent(String eventId) {
+        log.info("Deleting event with ID: {}", eventId);
+        // Implementation for deleting event
+    }
+}
+
+// EmailService.java
+package com.example.oasystem.email;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.stereotype.Service;
+
+@Service
+@Slf4j
+public class EmailService {
+    @Autowired
+    private JavaMailSender mailSender;
+
+    public void sendEmail(String to, String subject, String text) {
+        log.info("Sending email to: {}", to);
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setTo(to);
+        message.setSubject(subject);
+        message.setText(text);
+        mailSender.send(message);
+    }
+}
+
+// TaskService.java
+package com.example.oasystem.task;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@Slf4j
+public class TaskService {
+    public void createTask(String task) {
+        log.info("Creating task: {}", task);
+        // Implementation for creating task
+    }
+
+    public List<String> getAllTasks() {
+        log.info("Fetching all tasks");
+        // Implementation for fetching all tasks
+        return null;
+    }
+}
+
+// AuthenticationController.java
+package com.example.oasystem.security;
+
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class AuthenticationController {
+
+    @GetMapping("/admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    public String adminAccess() {
+        return "Access granted to admin";
+    }
+}
+
+// DatabaseConfig.java
+package com.example.oasystem.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
+
+@Configuration
+@EnableJpaRepositories(basePackages = "com.example.oasystem.repository")
+@EnableTransactionManagement
+public class DatabaseConfig {
+}
